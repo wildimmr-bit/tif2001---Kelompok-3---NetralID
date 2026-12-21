@@ -1,0 +1,147 @@
+erDiagram
+  audit_log {
+    uuid id PK
+    uuid actor_id FK
+    varchar action
+    uuid target_id
+    varchar detail
+    timestamptz created_at
+  }
+  business_settings {
+    uuid user_id PK, FK
+    varchar business_name
+    varchar culinary_category
+    varchar whatsapp
+    varchar address
+    numeric default_gas
+    numeric default_labor
+    numeric default_waste
+    numeric default_margin
+    numeric fee_shopee
+    numeric fee_gofood
+    timestamptz updated_at
+  }
+  cash_entries {
+    uuid id PK
+    uuid user_id FK
+    date entry_date
+    varchar type
+    varchar category
+    numeric amount
+    varchar note
+    timestamptz created_at
+  }
+  categories {
+    int id PK
+    varchar name UK
+  }
+  chat_messages {
+    uuid id PK
+    uuid user_id FK
+    varchar body
+    boolean hidden
+    uuid hidden_by FK
+    timestamptz created_at
+  }
+  chat_reports {
+    uuid id PK
+    uuid message_id FK
+    uuid reporter_id FK
+    varchar reason
+    boolean resolved
+    timestamptz created_at
+  }
+  email_verifications {
+    uuid user_id PK, FK
+    varchar code_hash
+    timestamptz expires_at
+    int attempts
+    timestamptz last_sent_at
+  }
+  forum_replies {
+    uuid id PK
+    uuid topic_id FK
+    uuid user_id FK
+    varchar body
+    timestamptz created_at
+  }
+  forum_topics {
+    uuid id PK
+    uuid user_id FK
+    varchar title
+    varchar body
+    timestamptz created_at
+  }
+  ingredient_price_history {
+    uuid id PK
+    uuid ingredient_id FK
+    varchar purchase_unit
+    numeric purchase_qty
+    numeric purchase_price
+    numeric price_per_base
+    timestamp recorded_at
+  }
+  ingredients {
+    uuid id PK
+    uuid user_id FK
+    varchar name
+    varchar purchase_unit
+    numeric purchase_qty
+    numeric purchase_price
+    numeric price_per_base
+    timestamp created_at
+    timestamp updated_at
+    int category_id FK
+    text image_url
+  }
+  playing_with_neon {
+    int id PK
+    text name
+    real value
+  }
+  product_ingredients {
+    uuid id PK
+    uuid product_id FK
+    uuid ingredient_id FK
+    numeric qty
+  }
+  products {
+    uuid id PK
+    uuid user_id FK
+    varchar name
+    numeric gas_cost
+    numeric labor_cost
+    numeric waste_percent
+    numeric margin_percent
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  users {
+    uuid id PK
+    varchar name
+    varchar email UK
+    varchar password
+    varchar role
+    timestamp created_at
+    text avatar_url
+    boolean is_active
+    timestamptz muted_until
+    boolean email_verified
+  }
+  users |o--o{ audit_log : "actor_id (1:N opsional)"
+  users ||--o| business_settings : "user_id (1:1)"
+  users ||--o{ cash_entries : "user_id (1:N)"
+  users |o--o{ chat_messages : "hidden_by (1:N opsional)"
+  users ||--o{ chat_messages : "user_id (1:N)"
+  chat_messages ||--o{ chat_reports : "message_id (1:N)"
+  users ||--o{ chat_reports : "reporter_id (1:N)"
+  users ||--o| email_verifications : "user_id (1:1)"
+  forum_topics ||--o{ forum_replies : "topic_id (N:M via forum_replies)"
+  users ||--o{ forum_replies : "user_id (N:M via forum_replies)"
+  users ||--o{ forum_topics : "user_id (1:N)"
+  ingredients ||--o{ ingredient_price_history : "ingredient_id (1:N)"
+  categories |o--o{ ingredients : "category_id (1:N opsional)"
+  users ||--o{ ingredients : "user_id (1:N)"
+  ingredients ||--o{ product_ingredients : "ingredient_id (N:M via product_ingredients)"
+  products ||--o{ product_ingredients : "product_id (N:M via product_ingredients)"
+  users ||--o{ products : "user_id (1:N)"
