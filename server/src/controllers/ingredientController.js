@@ -245,7 +245,7 @@ const remove = async (req, res) => {
   } catch (err) {
     // Kode 23503: bahan masih dipakai tabel lain (misalnya resep, setelah tabel resep ada).
     if (err.code === '23503') {
-      return res.status(409).json({ message: 'Bahan masih dipakai dalam resep' });
+      return res.status(409).json({ message: 'Bahan masih dipakai dalam produk' });
     }
     return serverError(res, err);
   }
