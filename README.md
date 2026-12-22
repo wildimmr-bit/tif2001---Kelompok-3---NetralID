@@ -24,9 +24,9 @@ Frontend React (Vite) di Vercel, backend Express berjalan sebagai fungsi serverl
 
 | Nama | NPM | Peran |
 |---|---|---|
-| Moh Faktur Rohman | Client / Frontend & UI/UX Specialist |
-| Wildanul Ikhsan | Backend & Database Engineer |
-| Mohammad Mahfudin | QA, DevOps & Integration Specialist |
+| Moh Faktur Rohman | 2413020114 | Client / Frontend & UI/UX Specialist
+| Wildanul Ikhsan | 2413020132 | Backend & Database Engineer
+| Mohammad Mahfudin | 2413020130 | QA, DevOps & Integration Specialist
 
 ## Menjalankan di komputer lokal
 
