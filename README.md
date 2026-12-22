@@ -1,85 +1,145 @@
-# tif2001 Kelompok 3 NetralID
-Proyek Pengembangan Aplikasi  Hitungin - TIF2001 Software Development
-nama kelompok dan tugas
-1. Moh. Faktur Rohman (Frontend & UI/UX Specialist)
-2. Wildanul Ikhsan (Backend & Database Engineer)
-3. Mohammad Mahfudin (QA, DevOps & Integration Specialist)
+# HitungIn
 
-Aplikasi Kalkulator HPP
+![CI](https://github.com/wildimmr-bit/tif2001---Kelompok-3---NetralID/actions/workflows/ci.yml/badge.svg)
+![CD](https://github.com/wildimmr-bit/tif2001---Kelompok-3---NetralID/actions/workflows/cd-web.yml/badge.svg)
 
-1. Latar Belakang Masalah
-Banyak pelaku UMKM kuliner rumahan menentukan harga jual dengan cara kira-kira atau mengikuti harga penjual lain. Biaya kecil seperti gas, kemasan, dan upah diri sendiri sering tidak dihitung. Akibatnya, produk terlihat laku tapi uangnya tidak bertambah.
-Masalah lain muncul saat harga bahan naik, misalnya telur, minyak, atau cokelat. Pemilik usaha jarang menghitung ulang modalnya, sehingga untung per produk pelan-pelan menyusut tanpa disadari. Saat berjualan lewat marketplace atau GoFood, potongan fee dan ongkir juga membuat untung yang diterima lebih kecil dari perkiraan.
+Aplikasi web untuk pelaku UMKM kuliner menghitung modal (HPP) per produk, menentukan harga jual per kanal penjualan, dan mencatat kas usaha.
 
-3. Solusi Aplikasi
-HitungModal membantu pemilik usaha mengetahui modal sebenarnya per produk dan harga jual yang aman untuk tiap tempat berjualan. Pengguna cukup memasukkan resep dan harga bahan satu kali. Setelah itu aplikasi menghitung modal per produk secara otomatis, termasuk gas, kemasan, tenaga kerja, dan biaya lain.
-Kalau harga bahan diperbarui, modal dan harga jual semua produk yang memakai bahan itu ikut berubah, dan pengguna diberi tahu kalau untungnya turun. Aplikasi juga menampilkan harga yang disarankan untuk toko sendiri, Shopee, GoFood, dan WhatsApp, lengkap dengan potongan fee masing-masing.
+- **Aplikasi online:** https://tif2001-kelompok-3-netral-id.vercel.app
+- **API produksi:** https://hitungin-api.vercel.app/api/v1
+- **Rilis:** [v1.0.0](https://github.com/wildimmr-bit/tif2001---Kelompok-3---NetralID/releases/tag/v1.0.0)
+- **Panduan pengguna:** [docs/user_guide.md](docs/user_guide.md)
+- **Spesifikasi API:** [docs/api_specifications.md](docs/api_specifications.md)
+- **Skema database:** [docs/database_schema.sql](docs/database_schema.sql), ERD di [docs/database_schema.png](docs/database_schema.png)
 
-4. Target Pengguna dan Hak Akses
-Pemilik Usaha: Mengisi data bahan dan resep, mengatur biaya tambahan, melihat modal dan untung per produk, serta melihat harga jual yang disarankan per saluran penjualan.
-Karyawan (opsional): Memperbarui harga bahan setelah belanja dan mencatat produksi harian. Tidak bisa melihat laporan untung rugi.
-Admin Sistem: Mengelola template resep per jenis usaha dan daftar fee marketplace yang berlaku.
+## Fitur utama
 
-6. Peta Alur Fitur Aplikasi
-+--------------------------------------------------------------+
-|                 HALAMAN PUBLIK DAN LOGIN                     |
-+--------------------------------------------------------------+
-| [ Beranda ] -> [ Kalkulator Contoh ] -> [ Daftar / Login ]   |
-+--------------------------------------------------------------+
-                            |
-                            v
-                  [ PEMBATASAN HAK AKSES ]
-                            |
-        +-------------------+-------------------+
-        |                   |                   |
-        v                   v                   v
-+---------------+   +---------------+   +---------------+
-| PEMILIK USAHA |   |   KARYAWAN    |   |  ADMIN SISTEM |
-+---------------+   +---------------+   +---------------+
-| 1. Bahan      |   | 1. Update     |   | 1. Template   |
-|  - Daftar     |   |    harga      |   |    resep      |
-|    bahan      |   |    belanja    |   |  - Per jenis  |
-|  - Harga      |   |               |   |    usaha      |
-|    terbaru    |   | 2. Catat      |   |               |
-|               |   |    produksi   |   | 2. Fee        |
-| 2. Produk     |   |    harian     |   |    marketplace|
-|  - Resep      |   |               |   |  - Shopee,    |
-|  - Biaya lain |   |               |   |    GoFood,    |
-|  - Susut      |   |               |   |    dll        |
-|               |   |               |   |               |
-| 3. Harga Jual |   |               |   |               |
-|  - Per saluran|   |               |   |               |
-|  - Simulasi   |   |               |   |               |
-|               |   |               |   |               |
-| 4. Laporan    |   |               |   |               |
-|  - Untung     |   |               |   |               |
-|  - Titik impas|   |               |   |               |
-+---------------+   +---------------+   +---------------+
-        |                   |                   |
-        +-------------------+-------------------+
-                            |
-                            v
-+--------------------------------------------------------------+
-|                    LAYANAN PENDUKUNG                         |
-+--------------------------------------------------------------+
-| - Mesin hitung modal dan harga jual                          |
-| - Pemberitahuan saat untung produk turun                     |
-| - Penyimpanan riwayat perubahan harga bahan                  |
-| - Validasi isian form                                        |
-+--------------------------------------------------------------+
+login dan register
 
-5. Fitur Utama Sistem
-Hitung Modal per Produk: Modal dihitung dari bahan, tenaga kerja, gas dan listrik, kemasan, serta biaya lain yang dibagi ke tiap produk.
-Harga Bahan Otomatis Berpengaruh: Saat harga satu bahan diubah, semua produk yang memakainya dihitung ulang. Pengguna menerima pemberitahuan kalau untung sebuah produk turun.
-Harga Jual per Saluran: Satu produk punya beberapa harga yang disarankan (toko sendiri, Shopee, GoFood, WhatsApp), sudah memasukkan fee dan promo tiap saluran.
-Bantuan Biaya Tersembunyi: Aplikasi bertanya hal sederhana seperti “Berapa tabung gas sebulan?” dan “Berapa jam kamu bekerja per hari?”, lalu membagi biayanya ke tiap produk.
-Simulasi “Bagaimana Kalau”: Pengguna bisa mencoba skenario seperti harga naik Rp2.000, ganti kemasan, atau diskon 10%, lalu melihat dampaknya ke untung.
-Titik Impas dan Target Harian: Menampilkan jumlah produk minimal yang harus terjual per hari agar usaha tidak rugi.
-Hitungan Susut dan Produk Gagal: Persentase produk gagal atau tidak laku ikut dimasukkan ke modal.
-Template Resep Siap Pakai: Contoh resep untuk brownies, kopi, ayam geprek, dan lainnya, supaya pengguna baru tidak mulai dari nol.
+## Arsitektur
 
-7. Tumpukan Teknologi (Tech Stack)
-Antarmuka (Frontend): React.js (Vite), Tailwind CSS, Axios.
-Server (Backend): Node.js dan Express.js (REST API), JWT dan Bcrypt untuk login.
-Basis Data: PostgreSQL (Neon).
-Hosting: Vercel (frontend) dan Render (backend).
+Frontend React (Vite) di Vercel, backend Express berjalan sebagai fungsi serverless Vercel, basis data PostgreSQL di Neon, penyimpanan gambar di Supabase Storage, pemantauan galat dengan Sentry, dan CAPTCHA Cloudflare Turnstile. Diagram lengkap ada di [docs/ci_architecture.md](docs/ci_architecture.md).
+
+## Anggota tim
+
+| Nama | NPM | Peran |
+|---|---|---|
+| Moh Faktur Rohman | Client / Frontend & UI/UX Specialist |
+| Wildanul Ikhsan | Backend & Database Engineer |
+| Mohammad Mahfudin | QA, DevOps & Integration Specialist |
+
+## Menjalankan di komputer lokal
+
+**Prasyarat**
+
+- Node.js versi [v24.16.0]. Uji ini memakai Node.js.
+- Branch database uji di Neon (test).
+- akun Supabase Storage untuk menguji unggah gambar (wildimmr-bit's Project)
+
+**1. Ambil kode**
+
+```bash
+git clone https://github.com/wildimmr-bit/tif2001---Kelompok-3---NetralID.git
+cd REPO
+```
+
+**2. Siapkan database uji (hanya database kosong)**
+
+Buat database baru di branch uji, lalu jalankan skema sekali:
+
+```bash
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/database_schema.sql
+```
+
+Skrip ini **hanya untuk database kosong**. Menjalankannya pada database yang sudah berisi tabel akan gagal di tengah dengan galat `already exists`. Jika itu terjadi, buat database baru dan ulangi.
+
+**3. Backend**
+
+```bash
+cd server
+cp .env.example .env
+```
+
+Isi `.env`:
+
+| Variabel | Nilai untuk lokal |
+|---|---|
+| `DATABASE_URL` | String koneksi database uji |
+| `JWT_SECRET` | Nilai acak, misalnya hasil `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
+| `CLIENT_URL` | `http://localhost:5173` |
+| `TURNSTILE_SECRET` | Kosongkan. Tanpa nilai, CAPTCHA dilewati saat lokal |
+| `MAIL_API_KEY` | Kosongkan. Tanpa nilai, kode verifikasi hanya dicatat di konsol |
+| `SUPABASE_*`, `SENTRY_DSN` | Kosongkan bila tidak dipakai |
+
+```bash
+npm ci
+npm test
+```
+
+Tes unit dan HTTP memakai basis data tiruan, sehingga tidak memerlukan database. Tes integrasi hanya berjalan bila `TEST_DATABASE_URL` diisi dengan branch uji. Tanpa variabel itu, tes integrasi dilewati.
+
+**4. Frontend**
+
+```bash
+cd ../client
+cp .env.example .env
+npm ci
+```
+
+Isi `client/.env`:
+
+| Variabel | Nilai untuk lokal |
+|---|---|
+| `VITE_API_BASE_URL` | `http://localhost:5000/api/v1` |
+| `VITE_SENTRY_DSN`, `VITE_TURNSTILE_SITE_KEY` | Kosongkan |
+
+**5. Jalankan**
+
+Terminal 1 (backend):
+
+```bash
+cd server
+npm run dev
+```
+
+Terminal 2 (frontend):
+
+```bash
+cd client
+npm run dev
+```
+
+Buka `http://localhost:5173`.
+
+masuk ke halaman terbuka
+
+## Pengujian dan CI/CD
+
+- `npm test` di `server/` dan `client/` (unit dan HTTP dengan basis data tiruan).
+- Tes integrasi (`server/tests/ingredients.integration.test.js`) memerlukan `TEST_DATABASE_URL` dan dijalankan manual. Pada `npm test` biasa tes ini dilewati.
+- CI berjalan pada setiap Pull Request ke `main`.
+- CD memverifikasi build produksi, lalu menguji URL produksi setelah merge.
+
+## Lisensi
+
+MIT License
+
+Copyright (c) 2026 wildanul ikhsan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
